@@ -1,0 +1,31 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+---
+
+<article class:list={['project-row', { 'project-row--reverse': index % 2 === 1 }]}>
+  <div class="project-image">
+    {project.image ? (
+      <img src={project.image.src} alt={project.image.alt} loading="lazy" />
+    ) : (
+      <span>Image coming soon</span>
+    )}
+  </div>
+  <div class="project-copy">
+    <p class="project-kicker">Selected work / {String(index + 1).padStart(2, '0')}</p>
+    <h2>{project.title}</h2>
+    <p class="project-description">{project.description}</p>
+    {project.postscript && <p class="project-description">P.S. {project.postscript}</p>}
+    {project.links?.length ? (
+      <div class="project-links">
+        {project.links.map(({ label, url }) => <a href={url}>{label}</a>)}
+      </div>
+    ) : null}
+  </div>
+</article>

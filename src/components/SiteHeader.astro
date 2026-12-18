@@ -1,0 +1,52 @@
+---
+import { navigation, siteName } from '../data/site';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const sectionTitle = currentPath === '/projects'
+  ? 'Projects'
+  : currentPath === '/education'
+    ? 'Education'
+    : undefined;
+---
+
+<header class:list={['site-header', { 'site-header--section': Boolean(sectionTitle) }]}>
+  <div class="header-inner">
+    <div class="site-brand">
+      <a class="site-avatar-link" href="/" aria-label={`${siteName}, home`}>
+        <img class="site-avatar" src="/avatar.jpeg" width="42" height="42" alt="" />
+      </a>
+      <a class="site-name" href="/">{siteName}</a>
+    </div>
+
+    {sectionTitle && <span class="header-page-title" aria-hidden="true">{sectionTitle}</span>}
+
+    <nav class="site-nav" aria-label="Main navigation">
+      {navigation.map(({ label, slug }) => (
+        <a href={`/${slug}/`} aria-current={currentPath === `/${slug}` ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header--section');
+
+  if (header) {
+    const name = header.querySelector<HTMLElement>('.site-name');
+    const navigation = header.querySelector<HTMLElement>('.site-nav');
+    const pageHeading = document.querySelector<HTMLElement>('.section-page-title');
+    const expandedHeaderHeight = header.offsetHeight;
+
+    const updateHeader = () => {
+      const compact = pageHeading
+        ? pageHeading.getBoundingClientRect().bottom <= expandedHeaderHeight
+        : window.scrollY > 40;
+      header.classList.toggle('is-condensed', compact);
+      if (name) name.inert = compact;
+      if (navigation) navigation.inert = compact;
+    };
+
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+  }
+</script>

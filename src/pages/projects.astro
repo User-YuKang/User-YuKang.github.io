@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import { projects } from '../data/projects';
+---
+
+<SiteLayout title="Projects" fullWidth>
+  <div class="section-page">
+    <h1 id="projects-title" class="section-page-title">Projects</h1>
+    <section class="section-frame" aria-labelledby="projects-title">
+      <div class="project-list">
+        {projects.map((project, index) => <ProjectRow project={project} index={index} />)}
+      </div>
+    </section>
+  </div>
+</SiteLayout>

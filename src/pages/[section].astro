@@ -1,0 +1,21 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { navigation } from '../data/site';
+
+export function getStaticPaths() {
+  return navigation.filter(({ slug }) => !['projects', 'education'].includes(slug)).map(({ label, slug }) => ({
+    params: { section: slug },
+    props: { label },
+  }));
+}
+
+const { label } = Astro.props;
+---
+
+<SiteLayout title={label}>
+  <section class="section-intro" aria-labelledby="section-title">
+    <p class="eyebrow">A space to fill in later</p>
+    <h1 id="section-title">{label}</h1>
+    <p class="intro-copy">This is a placeholder for one part of the site.</p>
+  </section>
+</SiteLayout>

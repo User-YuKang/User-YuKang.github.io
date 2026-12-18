@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import EducationEntry from '../components/EducationEntry.astro';
+import { educationEntries } from '../data/education';
+import '../styles/education.css';
+---
+
+<SiteLayout title="Education" fullWidth>
+  <div class="section-page">
+    <h1 class="section-page-title">Education</h1>
+    <div class="section-frame">
+      <ol class="education-list" aria-label="Education, most recent first">
+        {educationEntries.map((entry) => <EducationEntry entry={entry} />)}
+      </ol>
+    </div>
+  </div>
+</SiteLayout>

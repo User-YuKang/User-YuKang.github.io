@@ -1,0 +1,39 @@
+---
+import type { EducationEntry } from '../data/education';
+
+interface Props {
+  entry: EducationEntry;
+}
+
+const { entry } = Astro.props;
+const place = [entry.schoolName, entry.location].filter(Boolean).join(' · ');
+---
+
+<li class:list={[
+  'education-entry',
+  `education-entry--${entry.imageSide}`,
+  `education-entry--${entry.imageSize}`,
+  `education-entry--space-${entry.spacingAfter}`,
+  { 'education-entry--path': Boolean(entry.pathStage) },
+]}>
+  <div class:list={['education-portrait', { 'education-portrait--logo': Boolean(entry.image) }]}>
+    {entry.image ? (
+      <img
+        src={entry.image.src}
+        alt={entry.image.alt}
+        loading="lazy"
+        style={`--logo-scale: ${entry.image.scale ?? 1}; --logo-offset-y: ${entry.image.offsetY ?? 0}px`}
+      />
+    ) : (
+      <span aria-hidden="true">Image soon</span>
+    )}
+  </div>
+
+  <div class="education-copy">
+    {entry.dates && <p class="education-dates">{entry.dates}</p>}
+    <h2>{entry.stage}</h2>
+    {entry.pathStage && <p class="education-path-label">{entry.pathStage}</p>}
+    {place && <p class="education-place">{place}</p>}
+    {entry.note && <p class="education-note">{entry.note}</p>}
+  </div>
+</li>
